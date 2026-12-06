@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本旅遊實戰日語：假定形（〜たら・〜ば・〜と）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .jp-text {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 2.3;
+            letter-spacing: 0.03em;
+        }
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.62em;
+            color: #0284c7;
+            font-weight: 500;
+            user-select: none;
+        }
+        .highlight-grammar {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #eab308;
+        }
+        .highlight-ba {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #22c55e;
+        }
+        .highlight-to {
+            background-color: #ffe4e6;
+            color: #9f1239;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+            border-bottom: 2px solid #f43f5e;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* 自訂捲動條 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">N4 旅遊實戰</span>
+                <h1 class="text-lg sm:text-xl font-bold text-slate-800">假定形：<span class="text-amber-600">〜たら</span>・<span class="text-emerald-600">〜ば</span>・<span class="text-rose-600">〜と</span></h1>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- 振假名開關 -->
+                <button id="toggle-furigana" onclick="toggleFurigana()" class="flex items-center gap-1.5 text-xs sm:text-sm font-medium bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full transition">
+                    <span id="furigana-icon">👁️</span>
+                    <span id="furigana-text">隱藏假名</span>
+                </button>
+                <!-- 中文翻譯開關 -->
+                <button id="toggle-zh" onclick="toggleAllZh()" class="flex items-center gap-1.5 text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full transition">
+                    <span id="zh-icon">🀄</span>
+                    <span id="zh-text">隱藏中文</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 快速跳轉分類標籤 -->
+        <nav class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex gap-2 overflow-x-auto text-xs sm:text-sm border-t border-slate-100">
+            <a href="#sec-food" class="whitespace-nowrap px-3 py-1 rounded-full bg-orange-50 text-orange-700 hover:bg-orange-100 font-medium transition">🍜 1. 餐廳點餐與飲食</a>
+            <a href="#sec-shop" class="whitespace-nowrap px-3 py-1 rounded-full bg-pink-50 text-pink-700 hover:bg-pink-100 font-medium transition">🛍️ 2. 購物尺寸與退換貨</a>
+            <a href="#sec-elec" class="whitespace-nowrap px-3 py-1 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 font-medium transition">🔌 3. 電器電壓與規格</a>
+            <a href="#sec-trans" class="whitespace-nowrap px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium transition">🚃 4. 交通搭車與問路</a>
+            <a href="#sec-hotel" class="whitespace-nowrap px-3 py-1 rounded-full bg-teal-50 text-teal-700 hover:bg-teal-100 font-medium transition">🏨 5. 飯店住宿與設施</a>
+            <a href="#sec-listen" class="whitespace-nowrap px-3 py-1 rounded-full bg-amber-50 text-amber-800 hover:bg-amber-100 font-medium transition">👂 6. 旅客常聽（店員/廣播）</a>
+        </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-12">
+
+        <!-- 課程總覽與角色分工提示 -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">✈️ 課程實戰指南（例句 36 句 ＋ 練習 12 題）</h2>
+                    <p class="text-sm text-slate-500 mt-1">雙人搭檔練習分配：單數題請 <span class="inline-block bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded">おんさん</span> 回答，雙數題請 <span class="inline-block bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">そうさん</span> 回答。</p>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold">〜たら：做完後／百搭假設／拜託邀約</span>
+                    <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 font-bold">〜ば：只要具備某條件</span>
+                    <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-900 font-bold">〜と：機器反應／報路／固定結果</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-600">
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <strong class="text-slate-800 block mb-1">💡 學習建議 1：出聲朗讀</strong>
+                    所有句子皆標有標準讀音（Furigana），熟悉後可點擊右上角「隱藏假名」挑戰直接看漢字念出。
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <strong class="text-slate-800 block mb-1">💡 學習建議 2：分辨說與聽</strong>
+                    第 1～5 單元為「旅客主動開口說」；第 6 單元為「店員或廣播常說」，聽懂關鍵字即可應對。
+                </div>
+                <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <strong class="text-slate-800 block mb-1">💡 學習建議 3：即時檢測</strong>
+                    每個單元包含 6 句精選例句與 2 題實戰練習（3:1 比例），點擊選項即可查看解析。
+                </div>
+            </div>
+        </section>
+
+        <!-- 容器：由 JS 動態渲染所有單元，確保結構嚴謹、色彩與排版完美統一 -->
+        <div id="content-container" class="space-y-12"></div>
+
+    </main>
+
+    <!-- 底部統計列 -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-16 pt-6 border-t border-slate-200 text-center text-sm text-slate-500">
+        <p>20261115 N4 假定形實戰講義 ｜ おんさん・そうさん 雙人互動版</p>
+    </footer>
+
+    <script>
+        // 完整教材資料庫：6大主題，每主題 6 句例句 + 2 題練習（總計 36 句例句 : 12 題練習 = 3 : 1）
+        const curriculumData = [
+            {
+                id: "sec-food",
+                badge: "主題 01",
+                title: "🍜 餐廳點餐與飲食（排隊、忌口、結帳）",
+                themeColor: "orange",
+                desc: "在日本餐廳候位、詢問辣度或過敏原、加點與結帳時最常開口說的句子。",
+                examples: [
+                    {
+                        speaker: "おんさん",
+                        grammar: "たら",
+                        tag: "排隊候位",
+                        jp: "<ruby>席<rt>せき</rt></ruby>が<span class='highlight-grammar'><ruby>空<rt>あ</rt></ruby>いたら</span>、<ruby>名前<rt>なまえ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んでください。",
+                        zh: "如果有空位的話，請叫我的名字。（候位登記時對店員說）"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "詢問辣度",
+                        jp: "あまり<span class='highlight-ba'><ruby>辛<rt>から</rt></ruby>くなければ</span>、<ruby>子供<rt>こども</rt></ruby>も<ruby>食<rt>た</rt></ruby>べられます。",
+                        zh: "只要不會太辣的話，小孩子也能吃。"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "過敏禁忌",
+                        jp: "<ruby>私<rt>わたし</rt></ruby>はエビを<span class='highlight-to'><ruby>食<rt>た</rt></ruby>べると</span>、<ruby>体<rt>からだ</rt></ruby>が<ruby>かゆくなります</ruby>。",
+                        zh: "我一吃到蝦子，身體就會發癢。（向店員說明食物過敏）"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "點餐推薦",
+                        jp: "おすすめのメニューが<span class='highlight-grammar'>あったら</span>、<ruby>教<rt>おし</rt></ruby>えてください。",
+                        zh: "如果有推薦的餐點，請告訴我。"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "ば",
+                        tag: "套餐加點",
+                        jp: "<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>を<span class='highlight-ba'><ruby>頼<rt>たの</rt></ruby>めば</span>、デザートが<ruby>半額<rt>はんがく</rt></ruby>になりますか。",
+                        zh: "只要點飲料的話，甜點就會變半價嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "飯後結帳",
+                        jp: "<ruby>食<rt>た</rt></ruby>べ<span class='highlight-grammar'><ruby>終<rt>お</rt></ruby>わったら</span>、<ruby>別々<rt>べつべつ</rt></ruby>に<ruby>会計<rt>かいけい</rt></ruby>してもいいですか。",
+                        zh: "吃完之後，可以分開結帳嗎？"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 1,
+                        speaker: "おんさん",
+                        type: "情境選填",
+                        situation: "在拉麵店排隊，你想跟旅伴說：「如果排隊要等超過一小時的話，我們就換別家店吧。」",
+                        prompt: "1時間以上<ruby>並<rt>なら</rt></ruby>ぶ（　　）、<ruby>別<rt>べつ</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>にしましょう。",
+                        options: ["と", "たら", "ば", "なら"],
+                        answer: 1,
+                        explanation: "後句是「〜ましょう（邀約、提議）」，前句表達假設條件，最自然且百搭的是「たら」（並ぶ → 並んだら，或接 ようなら／のだったら，選項中 たら 為唯一正確文法）。"
+                    },
+                    {
+                        qNum: 2,
+                        speaker: "そうさん",
+                        type: "中翻日填空",
+                        situation: "在居酒屋看菜單，你想問店員：「只要不加香菜（パクチー）的話，我什麼都吃。」",
+                        prompt: "パクチーを<ruby>入<rt>い</rt></ruby>れ（　　　　）、<ruby>何<rt>なん</rt></ruby>でも<ruby>食<rt>た</rt></ruby>べられます。",
+                        options: ["ないと", "なければ", "なかったと", "ないば"],
+                        answer: 1,
+                        explanation: "表達「只要不……就……（條件達成）」，否定形「入れない」的 ば形 是去い加ければ →「入れなければ」。"
+                    }
+                ]
+            },
+            {
+                id: "sec-shop",
+                badge: "主題 02",
+                title: "🛍️ 購物尺寸與退換貨（試穿、瑕疵、退稅）",
+                themeColor: "pink",
+                desc: "在服飾店、藥妝店或百貨公司挑選尺寸、確認退換貨規則與免稅條件。",
+                examples: [
+                    {
+                        speaker: "おんさん",
+                        grammar: "たら",
+                        tag: "更換尺寸",
+                        jp: "サイズが<span class='highlight-grammar'><ruby>合<rt>あ</rt></ruby>わなかったら</span>、<ruby>交換<rt>こうかん</rt></ruby>できますか。",
+                        zh: "如果尺寸不合的話，可以更換嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "保留收據",
+                        jp: "レシートが<span class='highlight-ba'>あれば</span>、<ruby>一週間以内<rt>いっしゅうかんいない</rt></ruby>に<ruby>返品<rt>へんぴん</rt></ruby>できますか。",
+                        zh: "只要有收據的話，一週內可以退貨嗎？"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "清洗縮水",
+                        jp: "このセーターは<ruby>洗濯機<rt>せんたくき</rt></ruby>で<span class='highlight-to'><ruby>洗<rt>あら</rt></ruby>うと</span>、<ruby>縮<rt>ちぢ</rt></ruby>みますか。",
+                        zh: "這件毛衣一放進洗衣機洗，就會縮水嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "詢問庫存",
+                        jp: "もっと<ruby>大<rt>おお</rt></ruby>きいサイズが<span class='highlight-grammar'>あったら</span>、<ruby>出<rt>だ</rt></ruby>してください。",
+                        zh: "如果有更大的尺寸，請拿出來給我（看看）。"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "ば",
+                        tag: "免稅門檻",
+                        jp: "5,000<ruby>円以上<rt>えんいじょう</rt></ruby><span class='highlight-ba'><ruby>買<rt>か</rt></ruby>えば</span>、<ruby>免税<rt>めんぜい</rt></ruby>になりますか。",
+                        zh: "只要買滿 5,000 日圓以上，就能免稅嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "瑕疵處理",
+                        jp: "ホテルで<ruby>開<rt>あ</rt></ruby>けて<span class='highlight-grammar'><ruby>見<rt>み</rt></ruby>たら</span>、ボタンが<ruby>取<rt>と</rt></ruby>れていました。",
+                        zh: "回飯店打開一看，發現鈕扣掉了。（發現意外狀況用 〜たら）"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 3,
+                        speaker: "おんさん",
+                        type: "情境選填",
+                        situation: "在藥妝店結帳前，想確認：「只要不拆開這個免稅密封袋，就可以帶回國嗎？」",
+                        prompt: "この<ruby>袋<rt>ふくろ</rt></ruby>を<ruby>開<rt>あ</rt></ruby>け（　　　　）、<ruby>国<rt>くに</rt></ruby>へ<ruby>持<rt>も</rt></ruby>って<ruby>帰<rt>かえ</rt></ruby>れますか。",
+                        options: ["なければ", "ないと", "なかったと", "ないば"],
+                        answer: 0,
+                        explanation: "詢問「只要達成某條件（不拆封），是否可行」，使用「〜ば」最為精準（開けない → 開けなければ）。"
+                    },
+                    {
+                        qNum: 4,
+                        speaker: "そうさん",
+                        type: "文法辨析",
+                        situation: "試穿鞋子後覺得有點緊，想跟店員說：「如果再大一號（ワンサイズ）的話，我就要買。」",
+                        prompt: "もう少し<ruby>大<rt>おお</rt></ruby>き（　　　　）、<ruby>買<rt>か</rt></ruby>います。",
+                        options: ["いと", "ければ", "くば", "いだったら"],
+                        answer: 1,
+                        explanation: "い形容詞「大きい」表示條件「只要大一點就買」，去い加ければ →「大きければ」（用 大きかったら 亦可，但選項中僅 ければ 為正確變化）。"
+                    }
+                ]
+            },
+            {
+                id: "sec-elec",
+                badge: "主題 03",
+                title: "🔌 電器電壓與規格（日本買家電必問）",
+                themeColor: "purple",
+                desc: "在 BicCamera 或 Yodobashi 購買吹風機、水波爐、美容儀時，確認電壓、變壓器與保固。",
+                examples: [
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "電壓問題",
+                        jp: "これを<ruby>台湾<rt>たいわん</rt></ruby>（110V）で<span class='highlight-to'><ruby>使<rt>つか</rt></ruby>うと</span>、<ruby>壊<rt>こわ</rt></ruby>れますか。",
+                        zh: "這個在韓國／台灣（110V）一使用的話，會壞掉嗎？（日本電壓為 100V）"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "使用變壓器",
+                        jp: "<ruby>変圧器<rt>へんあつき</rt></ruby>を<span class='highlight-ba'><ruby>使<rt>つか</rt></ruby>えば</span>、<ruby>海外<rt>かいがい</rt></ruby>でも<ruby>問題<rt>もんだい</rt></ruby>なく<ruby>使<rt>つか</rt></ruby>えますか。",
+                        zh: "只要使用變壓器的話，在海外也能沒問題地使用嗎？"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "たら",
+                        tag: "海外保固",
+                        jp: "<ruby>国<rt>くに</rt></ruby>へ<span class='highlight-grammar'><ruby>帰<rt>かえ</rt></ruby>ってから</span><ruby>故障<rt>こしょう</rt></ruby><span class='highlight-grammar'>したら</span>、<ruby>修理<rt>しゅうり</rt></ruby>してもらえますか。",
+                        zh: "回國之後如果故障的話，能幫我修理嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "と",
+                        tag: "操作方式",
+                        jp: "このスイッチを<span class='highlight-to'><ruby>押<rt>お</rt></ruby>すと</span>、<ruby>自動的<rt>じどうてき</rt></ruby>に<ruby>電源<rt>でんげん</rt></ruby>が<ruby>切<rt>き</rt></ruby>れますか。",
+                        zh: "一按這個開關，電源就會自動關閉嗎？"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "ば",
+                        tag: "行李尺寸",
+                        jp: "<ruby>箱<rt>はこ</rt></ruby>から<span class='highlight-ba'><ruby>出<rt>だ</rt></ruby>せば</span>、スーツケースに<ruby>入<rt>はい</rt></ruby>ります。",
+                        zh: "只要從紙箱拿出來的話，就放得進行李箱。"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "庫存調貨",
+                        jp: "<ruby>黒<rt>くろ</rt></ruby>が<span class='highlight-grammar'>なかったら</span>、<ruby>白<rt>しろ</rt></ruby>でもいいです。",
+                        zh: "如果沒有黑色的話，白色的也可以。"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 5,
+                        speaker: "おんさん",
+                        type: "情境選填",
+                        situation: "在電器行問店員：「只要充飽電的話，大概可以使用幾個小時？」",
+                        prompt: "フル<ruby>充電<rt>じゅうでん</rt></ruby>（　　　　）、どのぐらい<ruby>使<rt>つか</rt></ruby>えますか。",
+                        options: ["すれば", "すると", "しれば", "すれと"],
+                        answer: 0,
+                        explanation: "三類動詞「充電する」的 ば形 是「充電すれば」，表示「只要達成充飽電這個條件」。"
+                    },
+                    {
+                        qNum: 6,
+                        speaker: "そうさん",
+                        type: "情境選填",
+                        situation: "詢問行李託運規定：「如果把鋰電池（リチウム電池）放進託運行李的話，是不行的對吧？」",
+                        prompt: "リチウム<ruby>電池<rt>でんち</rt></ruby>をスーツケースに<ruby>入<rt>い</rt></ruby>れる（　　）、ダメですよね。",
+                        options: ["と", "ば", "たら", "なら"],
+                        answer: 0,
+                        explanation: "前面接動詞原形（辞書形）「入れる」，只有「と」可以直接接在原形後面，表示「一這麼做就會變成（不行的）結果」。"
+                    }
+                ]
+            },
+            {
+                id: "sec-trans",
+                badge: "主題 04",
+                title: "🚃 交通搭車與問路（購票、轉乘、走錯路）",
+                themeColor: "blue",
+                desc: "在車站買票、使用 IC 卡、問路與搭錯車時的實用表達。",
+                examples: [
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "機器購票",
+                        jp: "この<ruby>ボタン<rt>ぼたん</rt></ruby>を<span class='highlight-to'><ruby>押<rt>お</rt></ruby>すと</span>、<ruby>英語<rt>えいご</rt></ruby>の<ruby>画面<rt>がめん</rt></ruby>になります。",
+                        zh: "一按這個按鈕，就會變成英文畫面。"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "轉乘路線",
+                        jp: "<ruby>次<rt>つぎ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>で<span class='highlight-ba'><ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えれば</span>、<ruby>空港<rt>くうこう</rt></ruby>まで15<ruby>分<rt>ふん</rt></ruby>です。",
+                        zh: "只要在下一站轉車的話，到機場只要 15 分鐘。"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "たら",
+                        tag: "下車提醒",
+                        jp: "<ruby>新宿駅<rt>しんじゅくえき</rt></ruby>に<span class='highlight-grammar'><ruby>着<rt>つ</rt></ruby>いたら</span>、<ruby>西口<rt>にしぐち</rt></ruby>から<ruby>出<rt>で</rt></ruby>ましょう。",
+                        zh: "到了新宿站之後，我們從西口出去吧。"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "搭錯電車",
+                        jp: "<ruby>急行<rt>きゅうこう</rt></ruby>に<span class='highlight-grammar'><ruby>乗<rt>の</rt></ruby>ったら</span>、<ruby>目的<rt>もくてき</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>を<ruby>通<rt>とお</rt></ruby>り<ruby>過<rt>す</rt></ruby>ぎてしまいました。",
+                        zh: "搭了急行列車後，結果不小心坐過頭（超過目的車站）了。"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "問路報路",
+                        jp: "この<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<span class='highlight-to'><ruby>曲<rt>ま</rt></ruby>がると</span>、すぐ<ruby>駅<rt>えき</rt></ruby>が<ruby>見<rt>み</rt></ruby>えます。",
+                        zh: "這個轉角一右轉，馬上就會看到車站。"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "交通優惠",
+                        jp: "<ruby>一日乗車券<rt>いちにちじょうしゃけん</rt></ruby>を<span class='highlight-ba'><ruby>買<rt>か</rt></ruby>えば</span>、バスも<ruby>地下鉄<rt>ちかてつ</rt></ruby>も<ruby>乗<rt>の</rt></ruby>り<ruby>放題<rt>ほうだい</rt></ruby>です。",
+                        zh: "只要買一日乘車券的話，公車跟地鐵都能無限次搭乘。"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 7,
+                        speaker: "おんさん",
+                        type: "情境選填",
+                        situation: "跟旅伴在找出口，你說：「如果不清楚路的話，我們去問站務員吧！」",
+                        prompt: "<ruby>道<rt>みち</rt></ruby>が<ruby>分<rt>わ</rt></ruby>から（　　　　）、<ruby>駅員<rt>えきいん</rt></ruby>さんに<ruby>聞<rt>き</rt></ruby>きましょう。",
+                        options: ["ないと", "なかったら", "ないば", "なくと"],
+                        answer: 1,
+                        explanation: "後句是「〜ましょう（邀約）」，「〜と」後面絕對不能接邀約或意志，因此選「なかったら」（分からない → 分からなかったら）。"
+                    },
+                    {
+                        qNum: 8,
+                        speaker: "そうさん",
+                        type: "文法變化",
+                        situation: "在公車上確認下車方式：「只要按下這個下車鈴（ブザー），下一站就會停嗎？」",
+                        prompt: "このブザーを（　　　　）、<ruby>次<rt>つぎ</rt></ruby>のバス<ruby>停<rt>てい</rt></ruby>で<ruby>止<rt>と</rt></ruby>まりますか。",
+                        options: ["押せば", "押しば", "押さば", "押すれば"],
+                        answer: 0,
+                        explanation: "一類動詞「押す（おす）」變 ば形：將 u段音（す）改為 e段音（せ）＋ ば →「押せば」。"
+                    }
+                ]
+            },
+            {
+                id: "sec-hotel",
+                badge: "主題 05",
+                title: "🏨 飯店住宿與設施（入住、寄放行李、溫泉）",
+                themeColor: "teal",
+                desc: "辦理入住退房、寄放行李、詢問早餐時間與大浴場使用規定。",
+                examples: [
+                    {
+                        speaker: "おんさん",
+                        grammar: "たら",
+                        tag: "提前寄放",
+                        jp: "<ruby>部屋<rt>へや</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>が<span class='highlight-grammar'>できたら</span>、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>んでおいてもらえますか。",
+                        zh: "房間準備好之後，可以請幫我把行李先搬進去嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "ば",
+                        tag: "房卡門禁",
+                        jp: "<ruby>夜中<rt>よなか</rt></ruby>でも、ルームキーが<span class='highlight-ba'>あれば</span><ruby>入口<rt>いりぐち</rt></ruby>から<ruby>入<rt>はい</rt></ruby>れますか。",
+                        zh: "就算是半夜，只要有房卡就能從大門進去嗎？"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "と",
+                        tag: "設施故障",
+                        jp: "エアコンを<span class='highlight-to'>つけると</span>、<ruby>変<rt>へん</rt></ruby>な<ruby>音<rt>おと</rt></ruby>がします。",
+                        zh: "冷氣一打開，就會發出奇怪的聲音。（向櫃檯報修）"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "たら",
+                        tag: "退房寄物",
+                        jp: "チェックアウト<span class='highlight-grammar'>したら</span>、<ruby>夕方<rt>ゆうがた</rt></ruby>まで<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>かってもらえますか。",
+                        zh: "退房之後，可以幫我寄放行李到傍晚嗎？"
+                    },
+                    {
+                        speaker: "おんさん",
+                        grammar: "ば",
+                        tag: "早餐加購",
+                        jp: "<ruby>前日<rt>ぜんじつ</rt></ruby>までに<span class='highlight-ba'><ruby>予約<rt>よやく</rt></ruby>すれば</span>、<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>安<rt>やす</rt></ruby>くなりますか。",
+                        zh: "只要在前一天之前預約的話，早餐會比較便宜嗎？"
+                    },
+                    {
+                        speaker: "そうさん",
+                        grammar: "と",
+                        tag: "自動鎖門",
+                        jp: "このドアは<span class='highlight-to'><ruby>閉<rt>し</rt></ruby>めると</span>、オートロックがかかります。",
+                        zh: "這扇門一關上，就會自動上鎖。"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 9,
+                        speaker: "おんさん",
+                        type: "情境選填",
+                        situation: "在櫃檯辦理入住，想問：「只要在這個網站註冊會員，退房時間就可以延後嗎？」",
+                        prompt: "このサイトで<ruby>会員<rt>かいいん</rt></ruby><ruby>登録<rt>とうろく</rt></ruby>（　　　　）、チェックアウトが<ruby>遅<rt>おく</rt></ruby>くなりますか。",
+                        options: ["すると", "すれば", "したら", "しれば"],
+                        answer: 1,
+                        explanation: "強調「只要達成註冊會員這個條件」，使用「すれば」最自然（用 したら 語意也通，但教學重點在條件句 ば形 的練習）。"
+                    },
+                    {
+                        qNum: 10,
+                        speaker: "そうさん",
+                        type: "情境選填",
+                        situation: "洗澡時發現熱水不熱，打電話給櫃檯：「我把水龍頭轉到熱水那邊，但還是只流出冷水。」",
+                        prompt: "お<ruby>湯<rt>ゆ</rt></ruby>のほうに<ruby>回<rt>まわ</rt></ruby>す（　　）、<ruby>水<rt>みず</rt></ruby>しか<ruby>出<rt>で</rt></ruby>ません。",
+                        options: ["ば", "と", "たら", "なら"],
+                        answer: 1,
+                        explanation: "接在動詞原形「回す（まわす）」後面，表示操作機器卻出現固定的異常結果，必須用「と」。"
+                    }
+                ]
+            },
+            {
+                id: "sec-listen",
+                badge: "主題 06（聽力必備）",
+                title: "👂 旅客常聽但不太需要說（店員提醒、廣播與注意事項）",
+                themeColor: "amber",
+                desc: "這幾句是日本店員、車掌或設施廣播常對旅客說的話！不用背起來自己講，但「聽懂」就能避免違規或錯過重要資訊。",
+                examples: [
+                    {
+                        speaker: "店員（結帳時）",
+                        grammar: "たら",
+                        tag: "刷卡感應",
+                        jp: "カードをお<span class='highlight-grammar'><ruby>入<rt>い</rt></ruby>れになったら</span>、<ruby>暗証番号<rt>あんしょうばんごう</rt></ruby>を<ruby>押<rt>お</rt></ruby>してください。",
+                        zh: "【店員說】插入信用卡之後，請輸入密碼。（お〜になる為敬語）"
+                    },
+                    {
+                        speaker: "免稅櫃檯",
+                        grammar: "と",
+                        tag: "拆封補稅",
+                        jp: "<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>に<span class='highlight-to'><ruby>開<rt>あ</rt></ruby>けると</span>、<ruby>消費税<rt>しょうひぜい</rt></ruby>がかかります。",
+                        zh: "【店員提醒】人在日本期間一拆封（免稅品）的話，就會被課徵消費稅喔。"
+                    },
+                    {
+                        speaker: "電車廣播",
+                        grammar: "と",
+                        tag: "列車注意",
+                        jp: "<ruby>黄色<rt>きいろ</rt></ruby>い<ruby>線<rt>せん</rt></ruby>の<ruby>外側<rt>そとがわ</rt></ruby>を<span class='highlight-to'><ruby>歩<rt>ある</rt></ruby>くと</span>、<ruby>大変<rt>たいへん</rt></ruby><ruby>危険<rt>きけん</rt></ruby>です。",
+                        zh: "【月台廣播】走在黃線外側的話，會非常危險。"
+                    },
+                    {
+                        speaker: "餐廳店員",
+                        grammar: "たら",
+                        tag: "叫號帶位",
+                        jp: "お<ruby>席<rt>せき</rt></ruby>のご<ruby>用意<rt>ようい</rt></ruby>が<span class='highlight-grammar'>できましたら</span>、お<ruby>呼<rt>よ</rt></ruby>びいたします。",
+                        zh: "【店員說】座位準備好之後，我們會叫您。（できましたら 為 できたら 的禮貌形）"
+                    },
+                    {
+                        speaker: "飯店人員",
+                        grammar: "ば",
+                        tag: "溫泉禮儀",
+                        jp: "タオルを<ruby>湯船<rt>ゆぶね</rt></ruby>に<span class='highlight-ba'><ruby>入<rt>い</rt></ruby>れなければ</span>、<ruby>自由<rt>じゆう</rt></ruby>に<ruby>入<rt>はい</rt></ruby>っていただけます。",
+                        zh: "【飯店說明】只要不把毛巾放進浴池裡，您就可以自由泡湯。"
+                    },
+                    {
+                        speaker: "百貨櫃姐",
+                        grammar: "たら",
+                        tag: "退稅提醒",
+                        jp: "お<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>が<span class='highlight-grammar'><ruby>終<rt>お</rt></ruby>わりましたら</span>、8<ruby>階<rt>かい</rt></ruby>の<ruby>免税<rt>めんぜい</rt></ruby>カウンターへお<ruby>越<rt>こ</rt></ruby>しください。",
+                        zh: "【店員提醒】購物結束之後，請前往 8 樓的免稅櫃檯。"
+                    }
+                ],
+                exercises: [
+                    {
+                        qNum: 11,
+                        speaker: "おんさん",
+                        type: "聽力理解測驗",
+                        situation: "結帳時店員對你說：「ポイントカードをお持ちでしたら、お出しください。」請問店員的意思是？",
+                        prompt: "店員：「ポイントカードを（　　　　　　）、お<ruby>出<rt>だ</rt></ruby>しください。」",
+                        options: [
+                            "如果有集點卡的話，請拿出來",
+                            "如果沒有集點卡的話，現在幫您辦",
+                            "集點卡一刷下去，就會打折",
+                            "請把集點卡收進錢包裡"
+                        ],
+                        answer: 0,
+                        explanation: "「お持ちでしたら」是「持っていたら（如果有的話）」的敬語說法，「お出しください」是「請拿出來」。"
+                    },
+                    {
+                        qNum: 12,
+                        speaker: "そうさん",
+                        type: "聽力理解測驗",
+                        situation: "在藥妝店買了一堆零食跟化妝品，店員指著透明袋說：「出国する前に開けると、税金がかかります。」意思是？",
+                        prompt: "店員：「<ruby>出国<rt>しゅっこく</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>開<rt>あ</rt></ruby>けると、<ruby>税金<rt>ぜいきん</rt></ruby>がかかります。」",
+                        options: [
+                            "出境前打開袋子的話，會被收稅金",
+                            "出境前只要打開袋子，就能退稅",
+                            "回國之後再打開，就可以免稅",
+                            "如果袋子破掉的話，可以免費換新的"
+                        ],
+                        answer: 0,
+                        explanation: "「開けると」＝一打開就……；「税金がかかります」＝會產生（被課徵）稅金。這是免稅結帳時百分之百會聽到的提醒！"
+                    }
+                ]
+            }
+        ];
+
+        // 色彩對應表
+        const colorMap = {
+            orange: { bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-800", badge: "bg-orange-600" },
+            pink:   { bg: "bg-pink-50",   border: "border-pink-200",   text: "text-pink-800",   badge: "bg-pink-600" },
+            purple: { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-800", badge: "bg-purple-600" },
+            blue:   { bg: "bg-blue-50",   border: "border-blue-200",   text: "text-blue-800",   badge: "bg-blue-600" },
+            teal:   { bg: "bg-teal-50",   border: "border-teal-200",   text: "text-teal-800",   badge: "bg-teal-600" },
+            amber:  { bg: "bg-amber-50",  border: "border-amber-200",  text: "text-amber-900",  badge: "bg-amber-600" }
+        };
+
+        // 渲染頁面內容
+        function renderCurriculum() {
+            const container = document.getElementById('content-container');
+            let html = '';
+
+            curriculumData.forEach((sec) => {
+                const theme = colorMap[sec.themeColor];
+                
+                // 生成 6 句例句卡片
+                let examplesHtml = sec.examples.map((ex, idx) => {
+                    const isStaff = ex.speaker.includes("店員") || ex.speaker.includes("櫃") || ex.speaker.includes("廣播") || ex.speaker.includes("人員");
+                    const speakerBadge = isStaff 
+                        ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900">📢 ${ex.speaker}</span>`
+                        : (ex.speaker === "おんさん" 
+                            ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">🗣️ おんさん</span>`
+                            : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🗣️ そうさん</span>`);
+
+                    return `
+                        <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-bold text-slate-400">#${idx + 1}</span>
+                                        ${speakerBadge}
+                                    </div>
+                                    <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">${ex.tag}</span>
+                                </div>
+                                <p class="jp-text text-lg sm:text-xl font-medium text-slate-900 mt-1">${ex.jp}</p>
+                            </div>
+                            <div class="zh-translation pt-2.5 border-t border-slate-100 text-sm text-slate-600 flex items-start gap-1.5">
+                                <span class="text-slate-400 select-none">💬</span>
+                                <span>${ex.zh}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // 生成 2 題練習卡片
+                let exercisesHtml = sec.exercises.map((q) => {
+                    const speakerBadge = q.speaker === "おんさん"
+                        ? `<span class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-600 text-white">單數題：おんさん 作答</span>`
+                        : `<span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-600 text-white">雙數題：そうさん 作答</span>`;
+
+                    let optionsHtml = q.options.map((opt, optIdx) => `
+                        <button onclick="checkAnswer(${q.qNum}, ${optIdx}, ${q.answer}, this)" 
+                                class="q-opt-${q.qNum} text-left px-4 py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 font-medium text-slate-800 transition flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${optIdx + 1}</span>
+                            <span class="jp-text text-base">${opt}</span>
+                        </button>
+                    `).join('');
+
+                    return `
+                        <div class="bg-slate-50/80 rounded-2xl p-5 border-2 border-dashed border-slate-300">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-md">實戰練習 Q${q.qNum}</span>
+                                    <span class="text-xs font-semibold text-slate-500">${q.type}</span>
+                                </div>
+                                ${speakerBadge}
+                            </div>
+                            <p class="text-sm text-slate-600 bg-white p-3 rounded-lg border border-slate-200 mb-3">
+                                <strong class="text-slate-800">情境：</strong>${q.situation}
+                            </p>
+                            <p class="jp-text text-lg sm:text-xl font-bold text-slate-900 mb-4 px-1">
+                                ${q.prompt}
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                                ${optionsHtml}
+                            </div>
+                            <div id="feedback-${q.qNum}" class="hidden mt-3 p-3.5 rounded-xl text-sm">
+                                <p id="feedback-title-${q.qNum}" class="font-bold mb-1"></p>
+                                <p class="text-slate-700">${q.explanation}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                html += `
+                    <section id="${sec.id}" class="scroll-mt-28 space-y-5">
+                        <!-- 單元標題區 -->
+                        <div class="${theme.bg} ${theme.border} border rounded-2xl p-5">
+                            <div class="flex items-center gap-2.5 mb-1.5">
+                                <span class="${theme.badge} text-white text-xs font-bold px-2.5 py-0.5 rounded-md">${sec.badge}</span>
+                                <span class="text-xs font-bold ${theme.text}">例句 6 句 ＋ 練習 2 題</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold ${theme.text}">${sec.title}</h2>
+                            <p class="text-sm text-slate-600 mt-1">${sec.desc}</p>
+                        </div>
+
+                        <!-- 例句網格 (6句) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${examplesHtml}
+                        </div>
+
+                        <!-- 練習題區塊 (2題) -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
+                            ${exercisesHtml}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // 切換振假名顯示/隱藏
+        let furiganaVisible = true;
+        function toggleFurigana() {
+            furiganaVisible = !furiganaVisible;
+            const rts = document.querySelectorAll('rt');
+            const btnText = document.getElementById('furigana-text');
+            const btnIcon = document.getElementById('furigana-icon');
+
+            rts.forEach(rt => {
+                rt.style.visibility = furiganaVisible ? 'visible' : 'hidden';
+            });
+
+            btnText.textContent = furiganaVisible ? '隱藏假名' : '顯示假名';
+            btnIcon.textContent = furiganaVisible ? '👁️' : '🙈';
+        }
+
+        // 切換中文翻譯顯示/隱藏
+        let zhVisible = true;
+        function toggleAllZh() {
+            zhVisible = !zhVisible;
+            const zhs = document.querySelectorAll('.zh-translation');
+            const btnText = document.getElementById('zh-text');
+
+            zhs.forEach(el => {
+                el.style.display = zhVisible ? 'flex' : 'none';
+            });
+
+            btnText.textContent = zhVisible ? '隱藏中文' : '顯示中文';
+        }
+
+        // 練習題作答檢查
+        function checkAnswer(qNum, selectedIdx, correctIdx, btnEl) {
+            const allBtns = document.querySelectorAll(`.q-opt-${qNum}`);
+            const feedbackBox = document.getElementById(`feedback-${qNum}`);
+            const feedbackTitle = document.getElementById(`feedback-title-${qNum}`);
+
+            // 重置按鈕樣式
+            allBtns.forEach((b, i) => {
+                b.classList.remove('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'bg-rose-50', 'border-rose-500', 'text-rose-900');
+                b.classList.add('bg-white', 'border-slate-200');
+                if (i === correctIdx) {
+                    b.classList.remove('bg-white', 'border-slate-200');
+                    b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+                }
+            });
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-100/70', 'border-emerald-300', 'bg-rose-100/70', 'border-rose-300');
+            feedbackBox.classList.add('border');
+
+            if (selectedIdx === correctIdx) {
+                feedbackBox.classList.add('bg-emerald-100/70', 'border-emerald-300');
+                feedbackTitle.className = "font-bold text-emerald-800 mb-1";
+                feedbackTitle.textContent = "⭕ 答對了！太棒了！";
+            } else {
+                btnEl.classList.remove('bg-white', 'border-slate-200');
+                btnEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                feedbackBox.classList.add('bg-rose-100/70', 'border-rose-300');
+                feedbackTitle.className = "font-bold text-rose-800 mb-1";
+                feedbackTitle.textContent = "❌ 再想一下喔！正確答案已用綠色標出：";
+            }
+        }
+
+        // 初始化頁面
+        window.onload = function() {
+            renderCurriculum();
+        };
+    </script>
+</body>
+</html>
